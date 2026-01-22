@@ -79,6 +79,60 @@ flowchart LR
     style Linear fill:#FFFFE6
 ```
 
+## 📊 Data & Dataset
+
+This project uses **synthetically generated sequence data** for training and evaluation. The data is created programmatically in `src/data/sequence.py` based on configurable patterns.
+
+### Data Generation
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `num_train` | 10,000 | Number of training samples |
+| `num_val` | 2,000 | Number of validation samples |
+| `seq_len` | 32 | Length of each sequence |
+| `vocab_size` | 20 | Size of token vocabulary (0 to vocab_size-1) |
+| `batch_size` | 64 | Training batch size |
+
+### Supported Data Patterns
+
+#### Next Token Prediction (Language Modeling)
+| Pattern | Description | Example |
+|---------|-------------|---------|
+| `simple` | Random token sequences | `[5, 12, 3, 18, 7, ...]` |
+| `repeating` | Periodic repeating patterns | `[1, 2, 3, 1, 2, 3, 1, 2, 3, ...]` |
+| `arithmetic` | Arithmetic progressions | `[2, 4, 6, 8, 10, 12, ...]` |
+| `copy` | Copy the previous token | Input: `[3, 7, 2]` → Target: `[3, 7, 2]` |
+
+#### Sequence Classification (Binary Labels)
+| Pattern | Description | Label Logic |
+|---------|-------------|-------------|
+| `parity` | Sum parity detection | 0 if sum is even, 1 if odd |
+| `sum_threshold` | Sum magnitude check | 1 if sum > threshold, else 0 |
+| `contains` | Token presence detection | 1 if special token exists, else 0 |
+| `length_pattern` | Longest consecutive run | 1 if long runs detected, else 0 |
+
+### Data Flow
+
+```
+Configuration (YAML) → Data Generator → PyTorch Dataset → DataLoader → Model Training
+```
+
+### Configuration Files
+
+Data parameters are specified in YAML config files:
+
+- **`configs/sequence.yaml`**: Next token prediction with repeating patterns
+- **`configs/classification.yaml`**: Sequence classification with parity detection  
+- **`configs/arithmetic.yaml`**: Arithmetic progression learning
+
+### Why Synthetic Data?
+
+✅ **Reproducibility**: Same seed generates identical data  
+✅ **Controllable complexity**: Adjust pattern difficulty  
+✅ **Ground truth available**: Known patterns enable precise evaluation  
+✅ **No external dependencies**: No dataset downloads required  
+✅ **Fast iteration**: Generate new data instantly  
+
 ## Overview
 
 KAT extends the transformer architecture by:
