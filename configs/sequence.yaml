@@ -1,0 +1,85 @@
+# ==========================================
+# Sequence Task Configuration
+# ==========================================
+# Configuration for training KAT on sequence prediction tasks
+
+# Random seed for reproducibility
+seed: 42
+
+# Device (auto-detect if not specified)
+# Options: "cuda", "cpu", "mps"
+# device: "cuda"
+
+# ==========================================
+# Data Configuration
+# ==========================================
+
+# Task type
+# Options: "next_token", "classification"
+task: "next_token"
+
+# Pattern to generate
+# For next_token: "simple", "repeating", "arithmetic", "copy"
+# For classification: "parity", "sum_threshold", "contains", "length_pattern"
+pattern: "repeating"
+
+# Number of training samples
+num_train: 10000
+
+# Number of validation samples
+num_val: 2000
+
+# Sequence length
+seq_len: 32
+
+# Vocabulary size
+vocab_size: 20
+
+# Number of classes (for classification tasks)
+num_classes: 2
+
+# Batch size
+batch_size: 64
+
+# ==========================================
+# Model Configuration
+# ==========================================
+
+# Model dimension (embedding size)
+d_model: 128
+
+# Number of attention heads
+num_heads: 4
+
+# Number of transformer layers
+num_layers: 3
+
+# Feed-forward network dimension
+d_ff: 512
+
+# Dropout rate
+dropout: 0.1
+
+# Grid size for KAN B-splines
+# Larger values = more expressive but more parameters
+grid_size: 5
+
+# Use causal (autoregressive) attention mask
+use_causal_mask: true
+
+# ==========================================
+# Training Configuration
+# ==========================================
+
+# Number of training epochs
+num_epochs: 50
+
+# Learning rate
+learning_rate: 0.001
+
+# ==========================================
+# Output Configuration
+# ==========================================
+
+# Output directory for results
+output_dir: "outputs/sequence_repeating"

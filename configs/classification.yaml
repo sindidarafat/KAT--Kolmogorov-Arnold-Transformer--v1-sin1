@@ -1,0 +1,49 @@
+# ==========================================
+# Classification Task Configuration
+# ==========================================
+# Configuration for training KAT on sequence classification
+
+seed: 42
+
+# ==========================================
+# Data Configuration
+# ==========================================
+
+task: "classification"
+pattern: "parity"
+
+num_train: 5000
+num_val: 1000
+
+seq_len: 20
+vocab_size: 10
+num_classes: 2
+
+batch_size: 32
+
+# ==========================================
+# Model Configuration
+# ==========================================
+
+d_model: 64
+num_heads: 4
+num_layers: 2
+d_ff: 256
+dropout: 0.1
+grid_size: 5
+
+# For classification, we typically don't need causal masking
+use_causal_mask: false
+
+# ==========================================
+# Training Configuration
+# ==========================================
+
+num_epochs: 30
+learning_rate: 0.001
+
+# ==========================================
+# Output Configuration
+# ==========================================
+
+output_dir: "outputs/classification_parity"

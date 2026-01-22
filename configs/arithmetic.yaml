@@ -1,0 +1,31 @@
+# ==========================================
+# Next Token Prediction - Arithmetic Sequence
+# ==========================================
+# Train KAT to learn arithmetic progressions
+
+seed: 42
+
+task: "next_token"
+pattern: "arithmetic"
+
+num_train: 8000
+num_val: 1500
+
+seq_len: 24
+vocab_size: 30
+batch_size: 64
+
+# Smaller model for this simpler task
+d_model: 96
+num_heads: 3
+num_layers: 2
+d_ff: 384
+dropout: 0.1
+grid_size: 5
+
+use_causal_mask: true
+
+num_epochs: 40
+learning_rate: 0.001
+
+output_dir: "outputs/arithmetic"
